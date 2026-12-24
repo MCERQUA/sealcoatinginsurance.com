@@ -50,7 +50,11 @@ interface Props {
 }
 
 export function WcSection({ inputClass, labelClass, onChange }: Props) {
-  const [v, setV] = useState<Record<string, string>>({ mailingSameAsPhysical: "Yes" });
+  // josh-sms mail 2026-12-23-175: nothing starts answered any more - the mailing-same
+  // question must wait for a click (its ynRow below passes req=true, so the browser
+  // blocks Send until one of the pair is chosen), and the mailing-address fields open
+  // only on No (gate unchanged below).
+  const [v, setV] = useState<Record<string, string>>({});
   const [owners, setOwners] = useState<Record<string, string>>({});
   const set = (k: string, val: string) => setV((p) => ({ ...p, [k]: val }));
   const g = (k: string) => v[k] || "";
@@ -113,7 +117,7 @@ export function WcSection({ inputClass, labelClass, onChange }: Props) {
       {two(txt("coverageStart", "Desired coverage start date", { type: "date" }), txt("desiredExpirationDate", "Desired expiration date (optional, we default to 12 months)", { type: "date" }))}
 
       {head("Mailing address", "Only if it differs from the business address above.")}
-      {ynRow("mailingSameAsPhysical", "Is the mailing address the same as the business address?")}
+      {ynRow("mailingSameAsPhysical", "Is the mailing address the same as the business address?", true)}
       {g("mailingSameAsPhysical") === "No" && (
         <>
           {txt("mailingAddress", "Mailing street address")}
