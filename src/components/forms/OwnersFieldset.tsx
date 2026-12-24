@@ -227,10 +227,11 @@ export function OwnersFieldset({
             </div>
             <div className="grid gap-3 sm:grid-cols-2">
               <div>
-                <label htmlFor={id("incl")} className={labelClass}>Included or excluded (optional)</label>
+                <label htmlFor={id("incl")} className={labelClass}>{i === 0 ? "Included or excluded *" : "Included or excluded (optional)"}</label>
                 <select
                   id={id("incl")}
                   name={n.incl}
+                  required={i === 0}
                   value={o.incl}
                   onChange={(e) => update(i, "incl", e.target.value)}
                   className={inputClass}
@@ -265,24 +266,26 @@ export function OwnersFieldset({
                 <p className={`mt-1 text-xs ${mutedTextClass}`}>Only for Included owners. Leave blank if Excluded.</p>
               </div>
               <div>
-                <label htmlFor={id("duties")} className={labelClass}>Duties (optional)</label>
+                <label htmlFor={id("duties")} className={labelClass}>{i === 0 ? "Duties *" : "Duties (optional)"}</label>
                 <input
                   id={id("duties")}
                   name={n.duties}
                   type="text"
                   maxLength={136}
+                  required={i === 0}
                   value={o.duties}
                   onChange={(e) => update(i, "duties", e.target.value)}
                   className={inputClass}
                 />
               </div>
               <div>
-                <label htmlFor={id("title")} className={labelClass}>Title or relationship (optional)</label>
+                <label htmlFor={id("title")} className={labelClass}>{i === 0 ? "Title or relationship *" : "Title or relationship (optional)"}</label>
                 <input
                   id={id("title")}
                   name={n.title}
                   type="text"
                   maxLength={80}
+                  required={i === 0}
                   value={o.title}
                   onChange={(e) => update(i, "title", e.target.value)}
                   placeholder="e.g. President, spouse"

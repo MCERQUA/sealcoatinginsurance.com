@@ -127,7 +127,7 @@ export function WcSection({ inputClass, labelClass, onChange }: Props) {
       )}
 
       {head("Contacts", "Who our underwriters should call.")}
-      {two(txt("inspectionContactName", "Inspection contact name"), txt("inspectionContactPhone", "Inspection contact phone", { type: "tel" }))}
+      {two(txt("inspectionContactName", "Inspection contact name", { req: true }), txt("inspectionContactPhone", "Inspection contact phone", { req: true, type: "tel" }))}
       {two(txt("accountingContactName", "Accounting / audit contact name"), txt("accountingContactPhone", "Accounting contact phone", { type: "tel" }))}
       {two(txt("claimContactName", "Claims contact name"), txt("claimContactPhone", "Claims contact phone", { type: "tel" }))}
 
@@ -145,9 +145,9 @@ export function WcSection({ inputClass, labelClass, onChange }: Props) {
       {head("Owners and officers", "Up to 4 owners or officers. Row 1 is required; leave an owner Excluded if they opt out of coverage.")}
       <OwnersFieldset inputClass={inputClass} labelClass={labelClass} buttonClass="btn-secondary min-h-[44px]" accentTextClass="text-clay" mutedTextClass="text-mocha" borderClass="border-adobe" onFieldsChange={setOwners} />
 
-      {head("Employers liability limits", "Optional.")}
-      {two(sel("elEachAccident", "Each accident", EL_LIMITS), sel("elDiseasePolicy", "Disease, policy limit", EL_LIMITS))}
-      {sel("elDiseaseEachEmployee", "Disease, each employee", EL_LIMITS)}
+      {head("Employers liability limits", "Required.")}
+      {two(sel("elEachAccident", "Each accident", EL_LIMITS, true), sel("elDiseasePolicy", "Disease, policy limit", EL_LIMITS, true))}
+      {sel("elDiseaseEachEmployee", "Disease, each employee", EL_LIMITS, true)}
 
       {head("Current coverage and claims", "Policy year 1 is your current or most recent policy. Enter 0 if there were no claims.")}
       {two(txt("priorPremium", "Annual premium, current or most recent policy ($)", { mode: "numeric" }), txt("priorYear1Year", "Policy year", { max: 4, mode: "numeric", ph: "2025" }))}
